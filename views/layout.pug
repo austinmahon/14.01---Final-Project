@@ -1,7 +1,21 @@
 doctype html
 html
   head
-    title= title
-    link(rel='stylesheet', href='/stylesheets/style.css')
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Downtown Donuts | Family-Owned Since 1992
+    link(rel="stylesheet", href="https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:ital,wght@0,400;0,700;1,400&display=swap")
+    link(rel="stylesheet", href="/stylesheets/style.css")
   body
-    block content
+    header
+      a.brand-title(href="/" aria-label="Downtown Donuts Home") Downtown Donuts
+      nav(aria-label="Main Navigation")
+        ul
+          li: a(href="/") Home
+          li: a(href="/menu") Menu
+          li: a(href="/about") About Us
+          li: a(href="/comments") Community Comments
+    main#main-content
+      block content
+    footer
+      p Downtown Donuts &copy; 1992-2026. 123 Main Street, Downtown.
