@@ -1,8 +1,21 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+:root {
+  --color-dark-green: #10291D;
+  --color-saffron: #F7C64A;
+  --color-seasalt: #F7F7F7;
+  --color-cool-gray: #E2E8F0;
+  --color-black: #000000;
+  --font-heading: 'Italianno', cursive;
+  --font-body: 'Montserrat', sans-serif;
 }
 
-a {
-  color: #00B7FF;
+* { 
+  box-sizing: border-box;
+  margin: 0; padding: 0; 
+}
+
+body { 
+  font-family: var(--font-body);
+  background-color: var(--color-seasalt);
+  color: var(--color-black);
+  line-height: 1.6;
 }
