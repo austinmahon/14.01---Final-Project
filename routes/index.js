@@ -1,56 +1,35 @@
-var express = require('express');
-var router = express.Router();
+const express = require('express');
+const router = express.Router();
 
-/* GET home page. */
-router.get('/', function(req, res, next){
-  try {
-    req.db.query('SELECT * FROM todos;', (err, results) => {
-      if (err) {
-        console.error('Error fetching todos:', err);
-        return res.status(500).send('Error fetching todos');
-      }
-      res.render('index', { title: 'My Simple TODO', todos: results });
-    });
-  } catch (error) {
-    console.error('Error fetching items:', error);
-    res.status(500).send('Error fetching items');
+router.get('/', (req, res) => res.render('index'));
+router.get('/menu', (req, res) => res.render('menu'));
+router.get('/about', (req, res) => res.render('about'));
+router.get('/comments', (req, res) => res.render('comments'));
+
+router.post('/api/comments', (req, res) => {
+  let { author, content } = req.body;
+  author = (author || '').trim();
+  content = (content || '').trim();
+
+  if (!author || !content) {
+    return res.status(400).json({ error: 'Name and comment cannot be blank.' });
   }
-});
+  if (author.length > 50 || content.length > 500) {
+    return res.status(400).json({ error: 'Input exceeds character limits.' });
+  }
 
-router.post('/create', function (req, res, next) {
-    const { task } = req.body;
-    try {
-      req.db.query('INSERT INTO todos (task) VALUES (?);', [task], (err, results) => {
-        if (err) {
-          console.error('Error adding todo:', err);
-          return res.status(500).send('Error adding todo');
-        }
-        console.log('Todo added successfully:', results);
-        // Redirect to the home page after adding
-        res.redirect('/');
-      });
-    } catch (error) {
-      console.error('Error adding todo:', error);
-      res.status(500).send('Error adding todo');
-    }
-});
+  const sanitize = str => str.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const cleanAuthor = sanitize(author);
+  const cleanContent = sanitize(content);
 
-router.post('/delete', function (req, res, next) {
-    const { id } = req.body;
-    try {
-      req.db.query('DELETE FROM todos WHERE id = ?;', [id], (err, results) => {
-        if (err) {
-          console.error('Error deleting todo:', err);
-          return res.status(500).send('Error deleting todo');
-        }
-        console.log('Todo deleted successfully:', results);
-        // Redirect to the home page after deletion
-        res.redirect('/');
-    });
-    }catch (error) {
-        console.error('Error deleting todo:', error);
-        res.status(500).send('Error deleting todo:');
+  req.db.query(
+    'INSERT INTO comments (author, content) VALUES (?, ?)',
+    [cleanAuthor, cleanContent],
+    (err, result) => {
+      if (err) return res.status(500).json({ error: 'Database error occurred.' });
+      res.status(201).json({ id: result.insertId, author: cleanAuthor, content: cleanContent });
     }
+  );
 });
 
 module.exports = router;
