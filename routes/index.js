@@ -32,4 +32,33 @@ router.post('/api/comments', (req, res) => {
   );
 });
 
+function formatTimestamp(dateString) {
+  const diff = Math.floor((new Date() - new Date(dateString)) / 1000);
+  if (diff < 60) return 'Just now';
+  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+  if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+  return `${Math.floor(diff / 86400)}d ago`;
+}
+
+router.get('/api/comments', (req, res) => {
+  const page = parseInt(req.query.page) || 1;
+  const limit = 10;
+  const offset = (page - 1) * limit;
+
+  req.db.query('SELECT COUNT(*) as total FROM comments', [], (err, countRows) => {
+    if (err) return res.status(500).json({ error: 'Database error.' });
+    const total = countRows[0].total;
+
+    req.db.query(
+      'SELECT * FROM comments ORDER BY id DESC LIMIT ? OFFSET ?',
+      [limit, offset],
+      (err, rows) => {
+        if (err) return res.status(500).json({ error: 'Database error.' });
+        const formattedRows = rows.map(r => ({ ...r, formattedDate: formatTimestamp(r.created_at) }));
+        res.json({ comments: formattedRows, totalPages: Math.ceil(total / limit), currentPage: page });
+      }
+    );
+  });
+});
+
 module.exports = router;
