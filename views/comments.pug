@@ -1,0 +1,25 @@
+extends layout
+
+block content
+  section.hero
+    h1 Customer Feedback
+    p Hear from our community or leave your own review!
+
+  div.grid-container
+    div#error-banner.error-banner(role="alert")
+
+    form#comment-form.comment-form
+      h2 Leave a Comment
+      div.form-group
+        label(for="author") Name:
+        input#author(type="text" name="author" required maxlength="50" placeholder="Your name")
+      div.form-group
+        label(for="content") Comment:
+        textarea#content(name="content" rows="4" required maxlength="500" placeholder="Share your experience...")
+      button#submit-btn.btn-primary(type="submit") Post Comment
+
+    div#comments-list.comments-feed
+
+    div#pagination-controls.pagination-controls
+
+  script(src="/javascripts/comments.js")
