@@ -138,3 +138,8 @@ nav a {
     justify-content: center;
   }
 }
+
+input:focus, textarea:focus, button:focus, nav a:focus {
+  outline: 2px solid var(--color-saffron);
+  outline-offset: 2px;
+}
