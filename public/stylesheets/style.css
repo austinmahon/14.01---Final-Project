@@ -89,6 +89,45 @@ nav a {
   padding: 1.5rem;
 }
 
+.comment-form {
+  grid-column: 1 / -1;
+  background: #FFFFFF;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-cool-gray);
+}
+
+.comment-form .form-group {
+  margin-bottom: 1rem;
+}
+
+.comment-form input[type="text"],
+.comment-form textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--color-cool-gray);
+  border-radius: 4px;
+}
+
+.comments-feed {
+  grid-column: 1 / -1;
+}
+
+.pagination-controls {
+  grid-column: 1 / -1;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.error-banner {
+  display: none;
+  background-color: #FED7D7;
+  color: #9B1C1C;
+  padding: 0.75rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
 @media (max-width: 768px) { 
   header {
     flex-direction: column;
