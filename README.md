@@ -16,11 +16,11 @@ To set up the database, run the `install_db.sh` script in the setup_scripts dire
 ./setup_scripts/install_db.sh
 ```
 
-Use the following for questions that the script asks:
+Use the following for questions that the script asks (IMPORTANT FOR PROJECT TO WORK):
 
 - Switch to unix_socket authentication [Y/n] n
 - Change the root password? [Y/n] Y
-  - Set the password to whatever you wish
+  - Set the password to 12345 
 - Remove anonymous users? [Y/n] Y
 - Disallow root login remotely? [Y/n] Y
 - Remove test database and access to it? [Y/n] Y
