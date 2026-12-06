@@ -89,6 +89,10 @@ nav a {
   padding: 1.5rem;
 }
 
+.menu-card h3, span {
+  color: #FFFFFF;
+}
+
 .comment-form {
   grid-column: 1 / -1;
   background: #FFFFFF;
