@@ -57,7 +57,7 @@ On Codespaces, you can access the application by forwarding port 3000. Open the 
 ## Design Decisions
 
 1. **Cozy Brand Palette:** Applied the requested Dark Green (`#10291D`) for structural headers/footers and Saffron (`#F7C64A`) for interactive elements/dividers to have the cozy, modern family-owned aesthetic specified.
-2. **Typography Separation:** Reserved `Italianno` strictly for branding headers and titles, while using `Montserrat` for body text and form elements for consistency.
+2. **Menu Style:** I decided to build the menu from scratch in order to provide a consistent aesthetic with the rest of the website.
 3. **Minimalist UI:** Designed a clean layout with as little clutter as possible to make everything easily accessible and user-friendly.
 
 ## Edge Cases Handled

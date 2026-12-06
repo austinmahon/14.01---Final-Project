@@ -56,10 +56,24 @@ nav a {
   padding: 4rem 1.5rem;
 }
 
+.hero2 {
+  background-color: var(--color-dark-green);
+  color: var(--color-seasalt);
+  text-align: center;
+  padding: 4rem 1.5rem;
+}
+
 .hero h1 {
+  font-family: var(--font-body);
+  color: var(--color-saffron);
+  font-size: 4rem;
+}
+
+.hero2 h1 {
   font-family: var(--font-heading);
   color: var(--color-saffron);
   font-size: 4rem;
+  font-weight: 400;
 }
 
 .btn-primary {
