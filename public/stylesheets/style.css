@@ -83,19 +83,23 @@ nav a {
 }
 
 .menu-card {
-  background: #FFF;
+  background: var(--color-seasalt);
   border: 1px solid var(--color-cool-gray);
   border-radius: 8px;
   padding: 1.5rem;
 }
 
-.menu-card h3, span {
-  color: #FFFFFF;
+.menu-card h3 {
+  color: var(--color-seasalt);
+}
+
+.menu-card span {
+  color: var(--color-seasalt);
 }
 
 .comment-form {
   grid-column: 1 / -1;
-  background: #FFFFFF;
+  background: var(--color-seasalt);
   padding: 1.5rem;
   border-radius: 8px;
   border: 1px solid var(--color-cool-gray);
